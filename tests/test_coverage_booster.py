@@ -530,6 +530,7 @@ def test_requests_dependency_warning_import_error():
 def test_mcp_server_main_block():
     # Runs the main block of mcp_server.py (line 132) by stubbing out create_mcp_server in scion_sdk
     mock_mcp = MagicMock()
+    mock_mcp.list_tools = AsyncMock(return_value=[])
     mock_args = MagicMock()
     mock_args.transport = "stdio"
     mock_args.auth_type = "none"

@@ -15,9 +15,9 @@ import threading
 from types import SimpleNamespace
 
 import pytest
-from scion_sdk.ingest import KnowledgeIngest
+from scion_sdk.ingest import AcceptedContract, KnowledgeIngest
 
-from media_downloader.kg_media import ingest_media_file
+from media_downloader.kg_media import CONTRACT, ingest_media_file
 
 
 class _FakeTransport:
@@ -25,6 +25,9 @@ class _FakeTransport:
 
     def __init__(self):
         self.requests = []
+
+    async def accepted_contract(self, _connector):
+        return AcceptedContract(CONTRACT.digest)
 
     async def source_status(self, _connector, _stream):
         return SimpleNamespace(

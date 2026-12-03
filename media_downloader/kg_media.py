@@ -21,11 +21,12 @@ import hashlib
 import logging
 import mimetypes
 import os
+from pathlib import Path
 from typing import Any
 
 from scion_sdk.ingest import (
     ChangeSet,
-    IngestBinding,
+    ContractSource,
     IngestError,
     KnowledgeIngest,
     MediaAsset,
@@ -36,10 +37,18 @@ from media_downloader.security import public_source_url
 
 logger = logging.getLogger("MediaDownloader.kg")
 
+#: The local declaration the engine must have accepted: the connector's mappings.
+_DECLARATION = Path(__file__).parent / "ontology" / "mappings" / "source.yaml"
+
+#: The contract every binding of this connector runs under; its digest is the
+#: SHA-256 of the shipped mapping declaration, so a changed declaration is
+#: refused (``contract_not_accepted``) until the engine accepts the new one.
+CONTRACT = ContractSource(digest=hashlib.sha256(_DECLARATION.read_bytes()).hexdigest())
+
 # This connector's own manifest declares `MediaArtifact` (not the SDK's generic
 # `MediaAsset` default) as the resource a stored media blob becomes.
-_BINDING = IngestBinding(
-    connector="media-downloader-mcp", stream="media", media_type="MediaArtifact"
+_BINDING = CONTRACT.bind(
+    "media-downloader-mcp", "media", media_type="MediaArtifact"
 )
 
 # yt-dlp info keys worth carrying onto the MediaArtifact node.
