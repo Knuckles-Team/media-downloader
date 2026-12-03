@@ -4,7 +4,7 @@ Governing spec: [spec.md](spec.md).
 
 | Test ID | Requirement | Proving test | Expected observation |
 |---|---|---|---|
-| T-001 | `CONN-MEDIA-DOWNLOADER-COMPETENCY-OPERATIONS-R001` | `tests/test_list_downloads.py::test_list_downloads_returns_the_documented_fields` (planned) | The operation returns the documented fields. |
+| T-001 | `CONN-MEDIA-DOWNLOADER-COMPETENCY-OPERATIONS-R001` | `tests/test_list_downloads.py::test_list_downloads_returns_the_documented_fields` | The operation returns the documented fields. |
 
 ## Negative and boundary cases
 

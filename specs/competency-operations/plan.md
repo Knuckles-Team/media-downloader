@@ -27,7 +27,7 @@ This plan states how `media-downloader` delivers the rows of `CONN-MEDIA-DOWNLOA
 
 - `media_downloader/mcp_server.py` (existing)
 - `media_downloader/media_downloader.py` (existing)
-- `tests/test_list_downloads.py` (new, planned)
+- `tests/test_list_downloads.py` (new)
 
 ## Phase 0: Research
 
@@ -60,7 +60,7 @@ This plan states how `media-downloader` delivers the rows of `CONN-MEDIA-DOWNLOA
 
 - `media_downloader/mcp_server.py` (existing)
 - `media_downloader/media_downloader.py` (existing)
-- `tests/test_list_downloads.py` (new, planned)
+- `tests/test_list_downloads.py` (new)
 
 ### Phase 0: Research
 
@@ -93,7 +93,7 @@ This plan states how `media-downloader` delivers the rows of `CONN-MEDIA-DOWNLOA
 
 - `media_downloader/mcp_server.py` (existing)
 - `media_downloader/media_downloader.py` (existing)
-- `tests/test_list_downloads.py` (new, planned)
+- `tests/test_list_downloads.py` (new)
 
 ### Phase 0: Research
 
@@ -126,7 +126,7 @@ This plan states how `media-downloader` delivers the rows of `CONN-MEDIA-DOWNLOA
 
 - `media_downloader/mcp_server.py` (existing)
 - `media_downloader/media_downloader.py` (existing)
-- `tests/test_list_downloads.py` (new, planned)
+- `tests/test_list_downloads.py` (new)
 
 ### Phase 0: Research
 

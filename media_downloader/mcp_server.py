@@ -239,6 +239,22 @@ def register_server_surface(mcp: FastMCP) -> list[str]:
             logger.error("Skill build error (%s)", type(e).__name__)
             return {"status": "error", "message": "Skill build failed"}
 
+    @mcp.tool(name="list_downloads", annotations={"readOnlyHint": True})
+    async def list_downloads(
+        ctx: Context | None = Field(
+            default=None, description="MCP context for progress reporting"
+        ),
+    ) -> dict:
+        """List the downloads this server has run.
+
+        Each entry carries the job id, source URL, status, error, completedAt
+        and the output path relative to the output root.
+        """
+        if ctx:
+            await ctx.info("Listing downloads")
+        downloads = MediaDownloader.jobs.list()
+        return {"status": "success", "count": len(downloads), "downloads": downloads}
+
     @mcp.tool(name="list_watch_skills")
     async def list_watch_skills(
         skills_root: str = Field(

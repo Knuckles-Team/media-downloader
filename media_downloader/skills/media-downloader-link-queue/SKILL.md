@@ -45,6 +45,10 @@ Each workflow is a tool-use contract in the connector ontology. Run the steps in
 2. `media_downloader_download_all` (no parameters) - Run media downloader download all.
 3. `media_downloader_download_video` (`extra_opts`, `link`) - Run media downloader download video.
 
+### `media-downloader-inspect-downloads`
+
+1. `list_downloads` (no parameters) - List the downloads this server has run: job id, source URL, status, error, completedAt and output path.
+
 ### `media-downloader-inspect-channel`
 
 1. `media_downloader_get_channel_videos` (`channel`, `limit`) - Run media downloader get channel videos.

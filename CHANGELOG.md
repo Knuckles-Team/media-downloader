@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.4.13] - 2026-12-03
+
+### Added
+- `list_downloads` tool: job id, source URL, status, error, completedAt and output path for each download this server has run. Records are kept in memory for the life of the process (CONN-MEDIA-DOWNLOADER-COMPETENCY-OPERATIONS-R001).
+
 ## [4.4.12] - 2026-12-03
 
 ### Changed

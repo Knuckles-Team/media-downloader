@@ -62,6 +62,21 @@ CONTRACTS = (
         ),
     ),
     ToolUseContract(
+        "media-downloader-inspect-downloads",
+        (
+            ToolStep(
+                "list_downloads",
+                params=(),
+                result=("result",),
+                refusals=(
+                    Refusal(
+                        "ACCESS_DENIED", "the credential lacks access to the operation"
+                    ),
+                ),
+            ),
+        ),
+    ),
+    ToolUseContract(
         "media-downloader-inspect-channel",
         (
             ToolStep(
@@ -174,6 +189,12 @@ LINKS = (
             "media-downloader-media-archivist",
             "media-downloader-operator",
         ),
+        skills=("media-downloader-link-queue",),
+    ),
+    SurfaceLink(
+        "media-downloader-inspect-downloads",
+        tools=("list_downloads",),
+        prompts=("media-downloader-media-archivist", "media-downloader-operator"),
         skills=("media-downloader-link-queue",),
     ),
     SurfaceLink(

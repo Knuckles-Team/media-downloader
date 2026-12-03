@@ -67,6 +67,7 @@ This server use dynamic Action-Routed tools to optimize token overhead and maxim
 |----------|----------------|-------------|
 | `build_watch_skill` | — | Write a video-built skill, or append another video's findings to one. |
 | `download_media` | — | Download video or audio from supported sites (YouTube, Rumble, etc.). |
+| `list_downloads` | — | List the downloads this server has run: job id, source URL, status, error, completedAt and output path. |
 | `list_watch_skills` | — | List video-built skills under a root and the videos each already has. |
 | `watch_media` | — | Watch a video: download it with captions and extract key frames. |
 

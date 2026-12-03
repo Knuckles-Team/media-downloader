@@ -15,12 +15,13 @@ import sys
 from multiprocessing import Pool
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, urlunsplit
 
 import yaml
 import yt_dlp
 from scion_sdk.connector_identity import connector_version
 
+from media_downloader.download_jobs import DOWNLOAD_JOBS
 from media_downloader.security import (
     MediaSecurityError,
     contained_output_path,
@@ -950,6 +951,8 @@ def _downloaded_path(ydl, info) -> str:
 
 
 class MediaDownloader:
+    jobs = DOWNLOAD_JOBS
+
     def __init__(
         self,
         links: list | None = None,
@@ -970,6 +973,25 @@ class MediaDownloader:
         self.last_kg_asset: dict | None = None
         self.logger = logging.getLogger("MediaDownloader")
         self.progress_callback = None
+
+    def _begin_job(self, link) -> str:
+        try:
+            parsed = urlsplit(str(link).strip())
+            host = parsed.hostname or ""
+            if parsed.port:
+                host = f"{host}:{parsed.port}"
+            # No credentials, query or fragment in the record.
+            source = urlunsplit((parsed.scheme, host, parsed.path, "", ""))
+        except Exception:
+            source = ""
+        return self.jobs.start(source)
+
+    def _end_job(self, job_id: str, path) -> None:
+        if path and os.path.exists(path):
+            relative = os.path.relpath(path, self.output_root).replace(os.sep, "/")
+            self.jobs.finish(job_id, relative)
+        else:
+            self.jobs.finish(job_id, None)
 
     def _set_progress_callback(self, callback):
         self.progress_callback = callback
@@ -1146,9 +1168,12 @@ class MediaDownloader:
         )
         worker_count = min(max_workers, max(1, len(self.links)))
         pool = Pool(processes=worker_count)
+        job_ids = [self._begin_job(link) for link in self.links]
         try:
             results = pool.map(self.download_video, self.links)
             self.links = []
+            for job_id, result in zip(job_ids, results, strict=True):
+                self._end_job(job_id, result)
             for result in results:
                 if result and os.path.exists(result):
                     return result
@@ -1181,6 +1206,7 @@ class MediaDownloader:
         # watching twice on one instance must not nest bundles.
         previous_directory = self.download_directory
         self.download_directory = str(bundle)
+        job_id = self._begin_job(link)
         try:
             media_path = self.download_video(
                 link,
@@ -1195,6 +1221,7 @@ class MediaDownloader:
             )
         finally:
             self.download_directory = previous_directory
+        self._end_job(job_id, media_path)
 
         # The media and the caption tracks are separate downloads, and a site can
         # refuse the video (rate limit, region block, DRM) after the captions have

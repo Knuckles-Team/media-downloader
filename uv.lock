@@ -1011,7 +1011,7 @@ wheels = [
 
 [[package]]
 name = "media-downloader"
-version = "4.4.12"
+version = "4.4.13"
 source = { editable = "." }
 dependencies = [
     { name = "pyyaml" },
