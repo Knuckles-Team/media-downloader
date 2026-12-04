@@ -1,2 +1,2 @@
 scion-sdk[mcp]>=0.11.0,<0.12
-yt-dlp[default]>=2026.6.9
+yt-dlp[default]>=2026.11.23
