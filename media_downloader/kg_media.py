@@ -47,9 +47,7 @@ CONTRACT = ContractSource(digest=hashlib.sha256(_DECLARATION.read_bytes()).hexdi
 
 # This connector's own manifest declares `MediaArtifact` (not the SDK's generic
 # `MediaAsset` default) as the resource a stored media blob becomes.
-_BINDING = CONTRACT.bind(
-    "media-downloader-mcp", "media", media_type="MediaArtifact"
-)
+_BINDING = CONTRACT.bind("media-downloader-mcp", "media", media_type="MediaArtifact")
 
 # yt-dlp info keys worth carrying onto the MediaArtifact node.
 _INFO_FIELDS = (
