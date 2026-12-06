@@ -15,3 +15,4 @@ Read the existing specs first. Extend the spec that owns the behavior. Create a 
 [`CONN-MEDIA-DOWNLOADER`](connector/spec.md) — The connector lists the video links of a YouTube channel.
 - [`CONN-MEDIA-DOWNLOADER-COMPETENCY-OPERATIONS`](competency-operations/spec.md) — Download history.
 - [`CONN-MEDIA-DOWNLOADER-CONNECTOR-CONTENT`](connector-content/spec.md) — The connector serves its packaged content.
+- [`CONN-MEDIA-DOWNLOADER-EPHEMERAL-MEDIA`](ephemeral-media/spec.md) — Ephemeral media downloads, deleted after the analysis holds its text artifact.
