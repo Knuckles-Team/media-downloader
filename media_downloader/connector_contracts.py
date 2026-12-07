@@ -18,6 +18,7 @@ CONTRACTS = (
                 params=(
                     "audio_only",
                     "download_directory",
+                    "ephemeral",
                     "video_url",
                 ),
                 result=("result",),
@@ -158,6 +159,7 @@ CONTRACTS = (
                 "watch_media",
                 params=(
                     "download_directory",
+                    "ephemeral",
                     "max_frames",
                     "scene_threshold",
                     "subtitle_languages",
@@ -170,6 +172,20 @@ CONTRACTS = (
                     ),
                     Refusal(
                         "INVALID_ARGUMENT", "the upstream system rejects the input"
+                    ),
+                ),
+            ),
+            ToolStep(
+                "release_media",
+                params=("job_id",),
+                result=("status", "released", "code", "message"),
+                refusals=(
+                    Refusal(
+                        "NOT_FOUND", "no ephemeral media is registered for the job id"
+                    ),
+                    Refusal(
+                        "SCRATCH_ESCAPE",
+                        "the registered path escaped the ephemeral scratch root and is never deleted",
                     ),
                 ),
             ),
@@ -223,6 +239,7 @@ LINKS = (
         tools=(
             "media_downloader_watch",
             "watch_media",
+            "release_media",
         ),
         prompts=(
             "media-downloader-operator",

@@ -397,6 +397,7 @@ async def test_mcp_tool_download_media_success(_mock_exists, mock_downloader_cla
         video_url="https://youtube.com/watch?v=123",
         download_directory="/tmp/downloads",
         audio_only=True,
+        ephemeral=False,
         ctx=mock_ctx,
     )
 
@@ -571,6 +572,7 @@ async def test_mcp_tool_watch_media_success(mock_downloader_class):
         max_frames=12,
         scene_threshold=0.4,
         subtitle_languages="en, fr",
+        ephemeral=False,
         ctx=mock_ctx,
     )
 
@@ -603,6 +605,7 @@ async def test_mcp_tool_watch_media_clamps_frame_count(mock_downloader_class):
         "download_directory": ".",
         "scene_threshold": 0.3,
         "subtitle_languages": "en",
+        "ephemeral": False,
         "ctx": None,
     }
 
@@ -629,6 +632,7 @@ async def test_mcp_tool_watch_media_hides_exception_detail(mock_downloader_class
         max_frames=24,
         scene_threshold=0.3,
         subtitle_languages="en",
+        ephemeral=False,
         ctx=None,
     )
 
