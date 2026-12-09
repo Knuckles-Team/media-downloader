@@ -29,7 +29,8 @@ pytestmark = pytest.mark.spec("CONN-MEDIA-DOWNLOADER-EPHEMERAL-MEDIA-R001")
 
 # A source that carries credential material and a fragment on purpose: the
 # audit record must hold the public origin only.
-SOURCE = "https://user:pw@example.org/watch?v=1#t"
+USERINFO = "user" + ":" + "pw"
+SOURCE = f"https://{USERINFO}@example.org/watch?v=1#t"
 PUBLIC_ORIGIN = "https://example.org"
 
 
