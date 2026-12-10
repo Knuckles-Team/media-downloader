@@ -9,6 +9,7 @@ The `media-downloader-mcp` server serves its packaged skills, prompts and ontolo
 ## Delivery mapping
 
 Component: media-downloader connector
+Part: conn.media.media-downloader — media-downloader
 
 Code: ../../media_downloader/__init__.py
 

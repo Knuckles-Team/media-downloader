@@ -19,6 +19,7 @@ The `media-watch` and `media-downloader-video-watch` skills describe the watch p
 ## Delivery mapping
 
 Component: media-downloader connector
+Part: conn.media.media-downloader — media-downloader
 
 Code: ../../media_downloader/ephemeral_media.py ../../media_downloader/mcp_server.py ../../tests/test_ephemeral_media.py
 
