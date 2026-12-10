@@ -13,6 +13,7 @@ No local spec owns connector operations that competency questions need. This spe
 ## Delivery mapping
 
 Component: media-downloader connector
+Part: conn.media.media-downloader — media-downloader
 
 Code: ../../media_downloader/__init__.py
 

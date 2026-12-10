@@ -24,6 +24,7 @@ Code: ../../media_downloader/media_downloader.py ../../tests/test_coverage_boost
 ## Delivery mapping
 
 Component: media-downloader connector
+Part: conn.media.media-downloader — media-downloader
 
 Code: ../../media_downloader/__init__.py
 
