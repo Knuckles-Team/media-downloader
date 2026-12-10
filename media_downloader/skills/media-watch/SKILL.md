@@ -60,9 +60,23 @@ still returns captions and reports `frames.status: "unavailable"`.
 | Tool | Purpose |
 |------|---------|
 | `watch_media` | Download a URL with captions + key frames; returns the bundle manifest |
+| `release_media` | Completion signal: delete one ephemeral item once its text artifact is held |
 | `list_watch_skills` | What video-built skills exist and which videos each already has |
 | `build_watch_skill` | Write a new skill from a bundle, or extend an existing one |
 | `transcribe_audio` | (audio-transcriber package) fallback when captions are missing |
+
+### The ephemeral contract (delete-after-analysis)
+
+Media watched for analysis is ephemeral: it must not survive the analysis. Call
+`watch_media` with `ephemeral=true` to download the bundle under the scratch
+root with ingestion off — the manifest then carries the bundle's `job_id` and
+`digest`. Once you have written the skill (the text artifact) from the bundle,
+call `release_media` with that `job_id`: the bundle is deleted and one audit
+record names the job, the public source origin, the digest, the size, both
+timestamps and the trigger. Media you never confirmed is deleted when its TTL
+passes, and an overflow releases the oldest entry first — every deletion is
+audited. Never print the bundle path as a durable location; the skill is what
+survives.
 
 ### Key parameters
 - `video_url` — the media URL (required).

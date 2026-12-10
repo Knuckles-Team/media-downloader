@@ -46,6 +46,55 @@ def get_client() -> MediaDownloader:
     return MediaDownloader(links=[])
 
 
+async def _ephemeral_download(
+    video_url: str, audio_only: bool, ctx: Context | None
+) -> dict:
+    """One ephemeral download: scratch root, digest, job id, no KG asset.
+
+    CONN-MEDIA-DOWNLOADER-EPHEMERAL-MEDIA-R001.1: the media lands under the
+    scratch root with ingestion off, and the registry holds its content path,
+    sha256 digest and job id. A failed download registers nothing.
+    """
+    from media_downloader.ephemeral_media import (
+        EphemeralMediaError,
+        get_registry,
+    )
+    from media_downloader.media_downloader import MediaDownloader
+
+    try:
+        registry = get_registry()
+        downloader = MediaDownloader(
+            links=[video_url],
+            download_directory=str(registry.scratch_root),
+            audio=audio_only,
+            ingest_to_kg=False,
+            output_root=str(registry.scratch_root),
+        )
+        result_file = downloader.download_all()
+        if not result_file or not os.path.exists(result_file):
+            return {
+                "status": "error",
+                "message": "Download failed or did not return a valid file path.",
+            }
+        entry = registry.register(result_file, video_url)
+        if ctx:
+            await ctx.info(f"Ephemeral download registered: {entry.job_id}")
+        return {
+            "status": "success",
+            "ephemeral": True,
+            "job_id": entry.job_id,
+            "content_path": entry.path,
+            "sha256": entry.digest,
+            "size_bytes": entry.size_bytes,
+            "expires_at": entry.expires_at,
+        }
+    except EphemeralMediaError as exc:
+        return {"status": "error", "code": exc.code, "message": str(exc)}
+    except Exception as e:
+        logger.error("Ephemeral download error (%s)", type(e).__name__)
+        return {"status": "error", "message": "Download request failed"}
+
+
 def get_mcp_instance(*, command_args=None) -> tuple[Any, Any, Any, list[str]]:
     """Initialize and return the MCP instance, args, and middlewares."""
     load_config()
@@ -66,13 +115,35 @@ def register_server_surface(mcp: FastMCP) -> list[str]:
         audio_only: bool = Field(
             default=False, description="Extract audio and convert to MP3"
         ),
+        ephemeral: bool = Field(
+            default=False,
+            description=(
+                "Download into the ephemeral scratch root for analysis: the "
+                "response carries the content path, the sha256 digest and the "
+                "job id, and no knowledge-graph asset is created. The media is "
+                "delete-after-analysis: release it with release_media once the "
+                "text artifact is held, or the TTL deletes it."
+            ),
+        ),
         ctx: Context | None = Field(
             default=None, description="MCP context for progress reporting"
         ),
     ) -> dict:
-        """Download video or audio from supported sites (YouTube, Rumble, etc.)."""
+        """Download video or audio from supported sites (YouTube, Rumble, etc.).
+
+        Ephemeral mode (``ephemeral=true``) is delete-after-analysis: the media
+        lands under the scratch root, the response carries the content path,
+        the sha256 digest and the job id, and nothing is ingested into the
+        knowledge graph. Confirm the artifact by calling ``release_media``, or
+        let the TTL delete the media; the audit record is the only text the
+        policy keeps. Default mode is the durable download: the file stays
+        where asked and a reachable engine ingests it as a ``:MediaAsset``.
+        """
         if ctx:
             await ctx.info("Downloading the requested media URL")
+
+        if ephemeral:
+            return await _ephemeral_download(video_url, audio_only, ctx)
 
         try:
             from media_downloader.media_downloader import MediaDownloader
@@ -122,6 +193,15 @@ def register_server_surface(mcp: FastMCP) -> list[str]:
             default="en,en-orig",
             description="Comma-separated yt-dlp caption language codes",
         ),
+        ephemeral: bool = Field(
+            default=False,
+            description=(
+                "Watch into the ephemeral scratch root: ingestion stays off and "
+                "the manifest carries the job id and digest. The bundle is "
+                "delete-after-analysis: release it with release_media once the "
+                "skill built from it is written, or the TTL deletes it."
+            ),
+        ),
         ctx: Context | None = Field(
             default=None, description="MCP context for progress reporting"
         ),
@@ -137,6 +217,12 @@ def register_server_surface(mcp: FastMCP) -> list[str]:
         Check `status` before trusting the bundle: `partial` means the captions
         or the frames are missing, and `captions.fallback` then names the
         audio-transcriber skill to recover a transcript.
+
+        Ephemeral mode (``ephemeral=true``) is delete-after-analysis: the bundle
+        lands under the scratch root with ingestion off, and the manifest
+        carries the job id and the digest. Once the skill built from the bundle
+        is written, release it with ``release_media``; the bundle itself never
+        survives the analysis, the skill is the text artifact that does.
         """
         if ctx:
             await ctx.info("Watching the requested media URL")
@@ -150,16 +236,42 @@ def register_server_surface(mcp: FastMCP) -> list[str]:
             languages = tuple(
                 lang.strip() for lang in subtitle_languages.split(",") if lang.strip()
             )
-            downloader = MediaDownloader(
-                links=[video_url],
-                download_directory=download_directory,
-            )
+            if ephemeral:
+                from media_downloader.ephemeral_media import get_registry
+
+                registry = get_registry()
+                downloader = MediaDownloader(
+                    links=[video_url],
+                    download_directory=str(registry.scratch_root),
+                    ingest_to_kg=False,
+                    output_root=str(registry.scratch_root),
+                )
+            else:
+                downloader = MediaDownloader(
+                    links=[video_url],
+                    download_directory=download_directory,
+                )
             manifest = downloader.watch(
                 video_url,
                 max_frames=max(1, min(int(max_frames), 200)),
                 scene_threshold=float(scene_threshold),
                 subtitle_langs=languages or DEFAULT_SUBTITLE_LANGS,
             )
+            if ephemeral:
+                from media_downloader.ephemeral_media import EphemeralMediaError
+
+                bundle = manifest.get("bundle_dir")
+                if bundle and os.path.exists(bundle):
+                    try:
+                        entry = registry.register(bundle, video_url)
+                        manifest["job_id"] = entry.job_id
+                        manifest["digest"] = entry.digest
+                        manifest["expires_at"] = entry.expires_at
+                    except EphemeralMediaError:
+                        # The bundle could not be registered (a vanished or
+                        # escaping path): the watch result still stands, the
+                        # bundle is simply not under the ephemeral policy.
+                        logger.warning("Ephemeral watch bundle was not registered")
             if ctx:
                 await ctx.info(f"Watch complete: {manifest['status']}")
             return manifest
@@ -212,6 +324,11 @@ def register_server_surface(mcp: FastMCP) -> list[str]:
         the body no longer reading as one document, or outgrows the description.
         A `create` or `replace` without a "What would change this skill" section
         is refused.
+
+        The skill is the text artifact the ephemeral contract protects: media
+        is delete-after-analysis. Once the skill is written from a watch
+        bundle, release the bundle with `release_media` (the manifest carries
+        its job id) — the bundle never survives the analysis; the skill does.
         """
         if ctx:
             await ctx.info(f"Writing skill '{name}' ({mode})")
@@ -238,6 +355,44 @@ def register_server_surface(mcp: FastMCP) -> list[str]:
         except Exception as e:
             logger.error("Skill build error (%s)", type(e).__name__)
             return {"status": "error", "message": "Skill build failed"}
+
+    @mcp.tool(name="release_media", annotations={"destructiveHint": True})
+    async def release_media(
+        job_id: str = Field(
+            description="Job id of the ephemeral download or watch bundle to release"
+        ),
+        ctx: Context | None = Field(
+            default=None, description="MCP context for progress reporting"
+        ),
+    ) -> dict:
+        """Release one ephemeral media item: the completion signal.
+
+        The consumer confirms it holds the text artifact (transcript, metadata,
+        analysis) and calls this; the media is deleted and one audit record
+        names the job, the public source origin, the digest, the size, both
+        timestamps and the trigger. The contract is delete-after-analysis:
+        media the consumer never confirmed is deleted when its TTL passes, and
+        an overflow releases the oldest entry first — every deletion audited.
+
+        A job the registry does not hold is refused with NOT_FOUND and deletes
+        nothing; a second release is refused the same way, so nothing deletes
+        twice.
+        """
+        if ctx:
+            await ctx.info(f"Releasing ephemeral media {job_id}")
+
+        from media_downloader.ephemeral_media import (
+            EphemeralMediaError,
+        )
+        from media_downloader.ephemeral_media import (
+            release_media as _release_media,
+        )
+
+        try:
+            record = _release_media(job_id)
+            return {"status": "success", "released": record}
+        except EphemeralMediaError as exc:
+            return {"status": "error", "code": exc.code, "message": str(exc)}
 
     @mcp.tool(name="list_downloads", annotations={"readOnlyHint": True})
     async def list_downloads(

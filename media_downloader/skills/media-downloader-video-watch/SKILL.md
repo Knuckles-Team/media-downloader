@@ -55,3 +55,4 @@ Each workflow is a tool-use contract in the connector ontology. Run the steps in
 - Download only content the operator is entitled to fetch; stay inside the configured output root.
 - Never print cookies, tokens or private source URLs.
 - Report a tool refusal or HTTP error as it is; never retry past a refusal or invent a result.
+- Media is delete-after-analysis: watch with `ephemeral=true` so the bundle lands under the scratch root with ingestion off, and once the skill is written release the bundle with `release_media` (its `job_id` rides in the manifest). The bundle never survives the analysis; unconfirmed media expires by TTL and an overflow releases the oldest entry first, each deletion audited.
