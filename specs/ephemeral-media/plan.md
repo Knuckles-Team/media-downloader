@@ -9,7 +9,7 @@ This plan states how `media-downloader` delivers the rows of `CONN-MEDIA-DOWNLOA
 ## Technical Context
 
 - **Language/Version**: Python >=3.12
-- **Primary Dependencies**: scion-sdk[mcp]>=0.14.1,<0.15; fastmcp; further pins in `pyproject.toml` (scion-sdk[mcp]>=0.14.1,<0.15, pyyaml>=6.0.4, yt-dlp[default]>=2026.11.23, requests>=2.34.2)
+- **Primary Dependencies**: scion-sdk[mcp]>=0.16.0,<0.17; fastmcp; further pins in `pyproject.toml` (scion-sdk[mcp]>=0.16.0,<0.17, pyyaml>=6.0.4, yt-dlp[default]>=2026.11.23, requests>=2.34.2)
 - **Storage**: N/A for media; the scratch root is outside every persistent store. The audit file is a text log, not a store. The in-memory registry mirrors `DownloadJobs`.
 - **Testing**: pytest; each row names the proving test as `path::name`
 - **Target Platform**: Linux container and stdio or streamable HTTP MCP clients
