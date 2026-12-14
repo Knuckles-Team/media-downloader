@@ -1,4 +1,5 @@
 @prefix : <https://knuckles-team.github.io/ontology/connector/media-downloader#> .
+@prefix core: <https://knuckles-team.github.io/ontology/core#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -24,6 +25,18 @@
     rdfs:label "rendition of" ;
     rdfs:domain :MediaRendition ;
     rdfs:range :MediaArtifact .
+
+:LinkKey a owl:Class ;
+    rdfs:label "link key" ;
+    rdfs:comment "The shared key node of a cross-connector join; two records that reach the same key are the same thing." ;
+    rdfs:subClassOf core:Concept .
+
+:hasLinkKey a owl:ObjectProperty ;
+    rdfs:label "has link key" ;
+    rdfs:comment "Links a downloaded :MediaArtifact to the shared media-item key node of the media-library-link contract: the SHA-256 of its file." ;
+    rdfs:subPropertyOf core:sameMediaItem ;
+    rdfs:domain :MediaArtifact ;
+    rdfs:range :LinkKey .
 
 <https://knuckles-team.github.io/ontology/connector/media-downloader> a owl:Ontology ;
     rdfs:label "Media downloader artifact and occurrence ontology" ;

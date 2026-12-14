@@ -93,8 +93,8 @@ def test_sdk_floor_supports_content_identity_and_current_pack_protocol() -> None
         floor = max(
             Version(s.version) for s in requirement.specifier if s.operator == ">="
         )
-        assert floor >= Version("0.17.0")
-        assert requirement.specifier.contains("0.17.0")
+        assert floor >= Version("0.17.1")
+        assert requirement.specifier.contains("0.17.1")
         assert not requirement.specifier.contains("0.5.9")
 
 
@@ -182,14 +182,19 @@ def test_sdk_loader_preserves_explicit_source_mapping_and_resource_contracts():
         len(actual.sources),
         len(actual.schema_mappings),
         len(actual.resources),
-    ) == (1, 3, 3)
+    ) == (2, 3, 3)
     sources = {item.source_id: item for item in actual.sources}
     for item in declared.SOURCES:
         for entry in item["connector_sources"]:
             source = sources[entry["source_id"]]
             assert source.tools == (entry["tool"],)
             for field, value in entry.items():
-                if field not in {"tool", "mapping"}:
+                if field == "edges":
+                    assert [
+                        {key: getattr(edge, key) for key in declared_edge}
+                        for edge, declared_edge in zip(source.edges, value, strict=True)
+                    ] == value
+                elif field not in {"tool", "mapping"}:
                     assert getattr(source, field) == value
     assert set(actual.schema_mappings) == set(declared.SCHEMA_MAPPINGS)
     for name, mapping in declared.SCHEMA_MAPPINGS.items():

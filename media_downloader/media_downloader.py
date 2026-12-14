@@ -22,6 +22,7 @@ import yt_dlp
 from scion_sdk.connector_identity import connector_version
 
 from media_downloader.download_jobs import DOWNLOAD_JOBS
+from media_downloader.ephemeral_media import sha256_file
 from media_downloader.security import (
     MediaSecurityError,
     contained_output_path,
@@ -989,7 +990,8 @@ class MediaDownloader:
     def _end_job(self, job_id: str, path) -> None:
         if path and os.path.exists(path):
             relative = os.path.relpath(path, self.output_root).replace(os.sep, "/")
-            self.jobs.finish(job_id, relative)
+            digest = sha256_file(Path(path)) if os.path.isfile(path) else None
+            self.jobs.finish(job_id, relative, media_link_key=digest)
         else:
             self.jobs.finish(job_id, None)
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import importlib
 from unittest.mock import patch
 
@@ -14,7 +15,15 @@ from media_downloader.media_downloader import MediaDownloader
 
 pytestmark = pytest.mark.spec("CONN-MEDIA-DOWNLOADER-COMPETENCY-OPERATIONS-R001")
 
-FIELDS = {"id", "source_url", "status", "error", "completedAt", "output_path"}
+FIELDS = {
+    "id",
+    "source_url",
+    "status",
+    "error",
+    "completedAt",
+    "output_path",
+    "mediaLinkKey",
+}
 
 
 def _server():
@@ -75,6 +84,8 @@ def test_list_downloads_returns_the_documented_fields(tmp_path):
     assert done["source_url"] == "https://example.org/ok"
     assert done["output_path"] == "clip.mp4"
     assert done["error"] is None and done["completedAt"]
+    assert done["mediaLinkKey"] == hashlib.sha256(b"x").hexdigest()
+    assert failed["mediaLinkKey"] is None
     assert failed["status"] == "failed"
     assert failed["error"] and failed["output_path"] is None and failed["completedAt"]
 
