@@ -72,3 +72,40 @@ The fleet operator and the engine rely on this behaviour of `media-downloader`: 
 |---|---|---|---|---|
 | FR-001 | `CONN-MEDIA-DOWNLOADER-R001` | plan.md Production caller chain | T-001 | tests/test_coverage_booster.py::test_get_channel_videos_returns_links |
 | FR-002 | `CONN-MEDIA-DOWNLOADER-R001.1` | plan.md Production caller chain | T-002 | tests/test_coverage_booster.py::test_get_channel_videos_reads_embedded_video_ids |
+
+## Cross-connector use cases
+
+The downloaded media classes join with the classes other fleet connectors serve through the shared identities below. Each competency question joins this connector's classes with the classes served by at least two other fleet connectors.
+
+### CQ-1 Which downloaded artifacts are also held by a media library or a file store?
+
+- Join keys: the SHA-256 of the file content
+- OWL: MediaArtifact mediaDigest xsd:string; MediaArtifact is a subclass of core:Artifact
+- SHACL: every media artifact names its content digest exactly once
+- UQL: SELECT ?a ?d WHERE { ?a a core:Artifact ; md:mediaDigest ?d }
+
+The join properties the ontology declares for this question:
+
+- `:renditionOf` joins `:MediaRendition` onto `:MediaArtifact`.
+
+### CQ-2 Which renditions derive from one downloaded artifact?
+
+- Join keys: the content digest of the source artifact
+- OWL: MediaRendition renditionOf MediaArtifact
+- SHACL: every rendition names exactly one source artifact
+- UQL: SELECT ?r ?a WHERE { ?r md:renditionOf ?a }
+
+The join properties the ontology declares for this question:
+
+- `:renditionOf` joins `:MediaRendition` onto `:MediaArtifact`.
+
+### CQ-3 Which source occurrences produced the same artifact?
+
+- Join keys: the content digest shared by every occurrence
+- OWL: MediaOccurrence is a subclass of core:Event; MediaArtifact is a subclass of core:Artifact
+- SHACL: every occurrence names its media type
+- UQL: SELECT ?o ?a WHERE { ?o a md:MediaOccurrence ; md:mediaDigest ?a }
+
+The join properties the ontology declares for this question:
+
+- `:mediaDigest` carries the content digest of `:MediaArtifact` and `:MediaOccurrence`.
