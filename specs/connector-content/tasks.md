@@ -6,3 +6,5 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 
 - [x] T001 [US1] CONN-MEDIA-DOWNLOADER-CONNECTOR-CONTENT-R001 Default content.
 - [ ] T002 [US1] CONN-MEDIA-DOWNLOADER-CONNECTOR-CONTENT-R002 Serve the surface through the package aggregator: keep the declaration module as the re-export, keep the served surface byte-identical and bind the differential test.
+- [ ] T003 [US1] CONN-MEDIA-DOWNLOADER-CONNECTOR-CONTENT-R003 Commit the narration source (docs/video/script.json + scene.json) and the scene content digest record.
+- [ ] T004 [US1] CONN-MEDIA-DOWNLOADER-CONNECTOR-CONTENT-R004 Bind the contract test, embed the video by release asset URL in README.md and keep the digest record in step with the sources.
