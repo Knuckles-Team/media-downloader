@@ -41,11 +41,6 @@ logger = get_logger("MediaDownloaderMCPServer")
 logger.setLevel(logging.INFO)
 
 
-def get_client() -> MediaDownloader:
-    """Return a lightweight MediaDownloader client for the tool surface."""
-    return MediaDownloader(links=[])
-
-
 async def _ephemeral_download(
     video_url: str, audio_only: bool, ctx: Context | None
 ) -> dict:
@@ -106,7 +101,7 @@ def get_mcp_instance(*, command_args=None) -> tuple[Any, Any, Any, list[str]]:
 def register_server_surface(mcp: FastMCP) -> list[str]:
     """Register existing media tools without changing their bodies."""
 
-    @mcp.tool(name="download_media")
+    @mcp.tool(name="media_downloader_download_media")
     async def download_media(
         video_url: str = Field(description="URL of the video/media to download"),
         download_directory: str = Field(
@@ -121,7 +116,7 @@ def register_server_surface(mcp: FastMCP) -> list[str]:
                 "Download into the ephemeral scratch root for analysis: the "
                 "response carries the content path, the sha256 digest and the "
                 "job id, and no knowledge-graph asset is created. The media is "
-                "delete-after-analysis: release it with release_media once the "
+                "delete-after-analysis: release it with media_downloader_release_media once the "
                 "text artifact is held, or the TTL deletes it."
             ),
         ),
@@ -134,7 +129,7 @@ def register_server_surface(mcp: FastMCP) -> list[str]:
         Ephemeral mode (``ephemeral=true``) is delete-after-analysis: the media
         lands under the scratch root, the response carries the content path,
         the sha256 digest and the job id, and nothing is ingested into the
-        knowledge graph. Confirm the artifact by calling ``release_media``, or
+        knowledge graph. Confirm the artifact by calling ``media_downloader_release_media``, or
         let the TTL delete the media; the audit record is the only text the
         policy keeps. Default mode is the durable download: the file stays
         where asked and a reachable engine ingests it as a ``:MediaAsset``.
@@ -176,7 +171,7 @@ def register_server_surface(mcp: FastMCP) -> list[str]:
             logger.error("Download error (%s)", type(e).__name__)
             return {"status": "error", "message": "Download request failed"}
 
-    @mcp.tool(name="watch_media")
+    @mcp.tool(name="media_downloader_watch_media")
     async def watch_media(
         video_url: str = Field(description="URL of the video/media to watch"),
         download_directory: str = Field(
@@ -198,7 +193,7 @@ def register_server_surface(mcp: FastMCP) -> list[str]:
             description=(
                 "Watch into the ephemeral scratch root: ingestion stays off and "
                 "the manifest carries the job id and digest. The bundle is "
-                "delete-after-analysis: release it with release_media once the "
+                "delete-after-analysis: release it with media_downloader_release_media once the "
                 "skill built from it is written, or the TTL deletes it."
             ),
         ),
@@ -221,7 +216,7 @@ def register_server_surface(mcp: FastMCP) -> list[str]:
         Ephemeral mode (``ephemeral=true``) is delete-after-analysis: the bundle
         lands under the scratch root with ingestion off, and the manifest
         carries the job id and the digest. Once the skill built from the bundle
-        is written, release it with ``release_media``; the bundle itself never
+        is written, release it with ``media_downloader_release_media``; the bundle itself never
         survives the analysis, the skill is the text artifact that does.
         """
         if ctx:
@@ -279,7 +274,7 @@ def register_server_surface(mcp: FastMCP) -> list[str]:
             logger.error("Watch error (%s)", type(e).__name__)
             return {"status": "error", "message": "Watch request failed"}
 
-    @mcp.tool(name="build_watch_skill")
+    @mcp.tool(name="media_downloader_build_watch_skill")
     async def build_watch_skill(
         skills_root: str = Field(
             description="Directory the skill lives in (one subdirectory per skill)"
@@ -316,7 +311,7 @@ def register_server_surface(mcp: FastMCP) -> list[str]:
         every claim stays traceable to, the version bump, and WORKFLOW.md.
 
         Appending a video the skill already lists is refused rather than
-        duplicated, so re-running a pipeline is safe. Call `list_watch_skills`
+        duplicated, so re-running a pipeline is safe. Call `media_downloader_list_watch_skills`
         first to see which skill a new video belongs to.
 
         Default to `append`. Use `replace` when the new source contradicts the
@@ -327,7 +322,7 @@ def register_server_surface(mcp: FastMCP) -> list[str]:
 
         The skill is the text artifact the ephemeral contract protects: media
         is delete-after-analysis. Once the skill is written from a watch
-        bundle, release the bundle with `release_media` (the manifest carries
+        bundle, release the bundle with `media_downloader_release_media` (the manifest carries
         its job id) — the bundle never survives the analysis; the skill does.
         """
         if ctx:
@@ -356,7 +351,9 @@ def register_server_surface(mcp: FastMCP) -> list[str]:
             logger.error("Skill build error (%s)", type(e).__name__)
             return {"status": "error", "message": "Skill build failed"}
 
-    @mcp.tool(name="release_media", annotations={"destructiveHint": True})
+    @mcp.tool(
+        name="media_downloader_release_media", annotations={"destructiveHint": True}
+    )
     async def release_media(
         job_id: str = Field(
             description="Job id of the ephemeral download or watch bundle to release"
@@ -394,7 +391,9 @@ def register_server_surface(mcp: FastMCP) -> list[str]:
         except EphemeralMediaError as exc:
             return {"status": "error", "code": exc.code, "message": str(exc)}
 
-    @mcp.tool(name="list_downloads", annotations={"readOnlyHint": True})
+    @mcp.tool(
+        name="media_downloader_list_downloads", annotations={"readOnlyHint": True}
+    )
     async def list_downloads(
         ctx: Context | None = Field(
             default=None, description="MCP context for progress reporting"
@@ -410,7 +409,7 @@ def register_server_surface(mcp: FastMCP) -> list[str]:
         downloads = MediaDownloader.jobs.list()
         return {"status": "success", "count": len(downloads), "downloads": downloads}
 
-    @mcp.tool(name="list_watch_skills")
+    @mcp.tool(name="media_downloader_list_watch_skills")
     async def list_watch_skills(
         skills_root: str = Field(
             default="",
@@ -436,10 +435,35 @@ def register_server_surface(mcp: FastMCP) -> list[str]:
             logger.error("Skill listing error (%s)", type(e).__name__)
             return {"status": "error", "message": "Skill listing failed"}
 
+    @mcp.tool(
+        name="media_downloader_get_channel_videos", annotations={"readOnlyHint": True}
+    )
+    async def get_channel_videos(
+        channel: str = Field(description="Channel name or handle to list videos for"),
+        limit: int = Field(
+            default=-1,
+            description="Maximum links to return; -1 returns every link found",
+        ),
+        ctx: Context | None = Field(
+            default=None, description="MCP context for progress reporting"
+        ),
+    ) -> dict:
+        """Find a channel's video links and return them.
+
+        Read-only: nothing is queued or downloaded. Pass a link to
+        ``media_downloader_download_media`` to fetch one video.
+        """
+        if ctx:
+            await ctx.info("Listing the channel's videos")
+        try:
+            links = MediaDownloader(links=[]).get_channel_videos(channel, limit)
+            return {"status": "success", "count": len(links), "links": list(links)}
+        except Exception as e:
+            logger.error("Channel listing error (%s)", type(e).__name__)
+            return {"status": "error", "message": "Channel listing failed"}
+
     registered_tags = register_tool_surface(
         mcp,
-        client_cls=MediaDownloader,
-        get_client=get_client,
         service="media-downloader",
         tools_module=sys.modules[__name__],
     )

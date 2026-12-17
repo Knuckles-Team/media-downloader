@@ -382,7 +382,7 @@ async def test_mcp_server_serves_agent_prompts_only():
 @patch("os.path.exists", return_value=True)
 async def test_mcp_tool_download_media_success(_mock_exists, mock_downloader_class):
     mcp, _, _, _ = get_mcp_instance(command_args=[])
-    download_media_tool = await mcp.get_tool("download_media")
+    download_media_tool = await mcp.get_tool("media_downloader_download_media")
     download_media_func = download_media_tool.fn
 
     mock_downloader_instance = MagicMock()
@@ -414,7 +414,7 @@ async def test_mcp_tool_download_media_success(_mock_exists, mock_downloader_cla
 @patch("media_downloader.media_downloader.MediaDownloader")
 async def test_mcp_tool_download_media_failure(mock_downloader_class):
     mcp, _, _, _ = get_mcp_instance(command_args=[])
-    download_media_tool = await mcp.get_tool("download_media")
+    download_media_tool = await mcp.get_tool("media_downloader_download_media")
     download_media_func = download_media_tool.fn
 
     mock_downloader_instance = MagicMock()
@@ -438,7 +438,7 @@ async def test_mcp_tool_download_media_failure(mock_downloader_class):
 @patch("media_downloader.media_downloader.MediaDownloader")
 async def test_mcp_tool_download_media_exception(mock_downloader_class):
     mcp, _, _, _ = get_mcp_instance(command_args=[])
-    download_media_tool = await mcp.get_tool("download_media")
+    download_media_tool = await mcp.get_tool("media_downloader_download_media")
     download_media_func = download_media_tool.fn
 
     mock_downloader_class.side_effect = Exception("Simulated tool crash")
@@ -559,7 +559,7 @@ def test_media_downloader_main_block():
 @patch("media_downloader.media_downloader.MediaDownloader")
 async def test_mcp_tool_watch_media_success(mock_downloader_class):
     mcp, _, _, _ = get_mcp_instance(command_args=[])
-    watch_tool = await mcp.get_tool("watch_media")
+    watch_tool = await mcp.get_tool("media_downloader_watch_media")
 
     mock_instance = MagicMock()
     mock_instance.watch.return_value = {"status": "partial", "frames": {"count": 3}}
@@ -592,7 +592,7 @@ async def test_mcp_tool_watch_media_success(mock_downloader_class):
 @patch("media_downloader.media_downloader.MediaDownloader")
 async def test_mcp_tool_watch_media_clamps_frame_count(mock_downloader_class):
     mcp, _, _, _ = get_mcp_instance(command_args=[])
-    watch_tool = await mcp.get_tool("watch_media")
+    watch_tool = await mcp.get_tool("media_downloader_watch_media")
 
     mock_instance = MagicMock()
     mock_instance.watch.return_value = {"status": "success"}
@@ -620,7 +620,7 @@ async def test_mcp_tool_watch_media_clamps_frame_count(mock_downloader_class):
 @patch("media_downloader.media_downloader.MediaDownloader")
 async def test_mcp_tool_watch_media_hides_exception_detail(mock_downloader_class):
     mcp, _, _, _ = get_mcp_instance(command_args=[])
-    watch_tool = await mcp.get_tool("watch_media")
+    watch_tool = await mcp.get_tool("media_downloader_watch_media")
 
     mock_instance = MagicMock()
     mock_instance.watch.side_effect = RuntimeError("boom")

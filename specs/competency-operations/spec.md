@@ -19,9 +19,9 @@ Code: ../../media_downloader/__init__.py
 
 ## User Scenarios & Testing
 
-### User Story 1 - The connector must serve a `list_downloads` operation that returns job id, source URL, status, error, completedAt and output path for each download (Priority: P1)
+### User Story 1 - The connector must serve a `media_downloader_list_downloads` operation that returns job id, source URL, status, error, completedAt and output path for each download (Priority: P1)
 
-The fleet operator and the engine rely on this behaviour of `media-downloader`: The connector must serve a `list_downloads` operation that returns job id, source URL, status, error, completedAt and output path for each download. It is proven independently of the other stories.
+The fleet operator and the engine rely on this behaviour of `media-downloader`: The connector must serve a `media_downloader_list_downloads` operation that returns job id, source URL, status, error, completedAt and output path for each download. It is proven independently of the other stories.
 
 **Acceptance Scenarios**:
 
@@ -34,7 +34,7 @@ The fleet operator and the engine rely on this behaviour of `media-downloader`: 
 
 ## Requirements
 
-- **FR-001**: The connector must serve a `list_downloads` operation that returns job id, source URL, status, error, completedAt and output path for each download. Rows: `CONN-MEDIA-DOWNLOADER-COMPETENCY-OPERATIONS-R001`.
+- **FR-001**: The connector must serve a `media_downloader_list_downloads` operation that returns job id, source URL, status, error, completedAt and output path for each download. Rows: `CONN-MEDIA-DOWNLOADER-COMPETENCY-OPERATIONS-R001`.
 
 ## Success Criteria
 

@@ -9,6 +9,7 @@ Governing spec: [spec.md](spec.md).
 | T-003 | `CONN-MEDIA-DOWNLOADER-CONNECTOR-CONTENT-R004` | `tests/test_agent_rows.py` | The prompt `media-downloader-operator` has exactly one row and the row names only tools the prompt holds. |
 | T-004 | `CONN-MEDIA-DOWNLOADER-CONNECTOR-CONTENT-R005` | `tests/test_agent_rows.py` | The prompt `media-downloader-video-analyst` has exactly one row and the row names only tools the prompt holds. |
 | T-005 | `CONN-MEDIA-DOWNLOADER-CONNECTOR-CONTENT-R006` | `tests/test_connector_declaration.py::test_the_declaration_names_only_what_the_connector_serves` | Test: every named tool and parameter is served. |
+| T-006 | `CONN-MEDIA-DOWNLOADER-CONNECTOR-CONTENT-R007` | `tests/test_first_generation_removed.py` | The served list holds only the `media_downloader_` tools; no prompt or contract names a removed tool; every served tool declares an effect. |
 
 ## Negative and boundary cases
 

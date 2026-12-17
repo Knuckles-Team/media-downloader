@@ -5,17 +5,17 @@ calls, as a **Python API** (`MediaDownloader`) the operator import, and as a **C
 
 ## As an MCP server
 
-Once [deployed](deployment.md), the server registers the `download_media` tool and two
+Once [deployed](deployment.md), the server registers the `media_downloader_download_media` tool and two
 prompts. No external service is required — downloads run against any site `yt-dlp`
 supports.
 
 | Surface | Name | Purpose |
 |---|---|---|
-| Tool | `download_media` | Download video or audio (MP3) from a URL to a directory |
+| Tool | `media_downloader_download_media` | Download video or audio (MP3) from a URL to a directory |
 | Prompt | `download_video` | Compose a "download this video" request |
 | Prompt | `download_audio` | Compose a "download this as audio only" request |
 
-The `download_media` tool accepts:
+The `media_downloader_download_media` tool accepts:
 
 | Parameter | Default | Meaning |
 |---|---|---|
@@ -25,8 +25,8 @@ The `download_media` tool accepts:
 
 Example agent prompts that map onto the tool:
 
-- *"Download this YouTube video to /data/videos"* → `download_media`
-- *"Grab the audio from this Rumble link as an MP3"* → `download_media` with `audio_only=true`
+- *"Download this YouTube video to /data/videos"* → `media_downloader_download_media`
+- *"Grab the audio from this Rumble link as an MP3"* → `media_downloader_download_media` with `audio_only=true`
 
 ## As a Python API
 

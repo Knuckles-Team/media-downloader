@@ -34,9 +34,9 @@ still returns captions and reports `frames.status: "unavailable"`.
 ## Tools & actions
 | Tool | Purpose |
 |------|---------|
-| `watch_media` | Download a URL with captions + key frames; returns the bundle manifest |
-| `list_watch_skills` | What video-built skills exist and which videos each already has |
-| `build_watch_skill` | Write a new skill from a bundle, or extend an existing one |
+| `media_downloader_watch_media` | Download a URL with captions + key frames; returns the bundle manifest |
+| `media_downloader_list_watch_skills` | What video-built skills exist and which videos each already has |
+| `media_downloader_build_watch_skill` | Write a new skill from a bundle, or extend an existing one |
 | `transcribe_audio` | (audio-transcriber package) fallback when captions are missing |
 
 ### Key parameters
@@ -90,18 +90,18 @@ build anything.
 ## Building and extending a skill
 
 Turning the analysis into a saved skill is a two-step job, and the split matters:
-**you write the body, `build_watch_skill` owns the mechanics** — frontmatter, the
+**you write the body, `media_downloader_build_watch_skill` owns the mechanics** — frontmatter, the
 provenance every claim stays traceable to, the sources table, the version bump,
 and the derived `WORKFLOW.md`.
 
-Before writing, call `list_watch_skills` on the skills root. It says whether this
+Before writing, call `media_downloader_list_watch_skills` on the skills root. It says whether this
 video extends a skill that already exists and whether that skill already covers
 it.
 
 ### Every skill must say what would change it
 
 The body must contain a closing **`## What would change this skill`** section
-naming the evidence that would revise or overturn it. `build_watch_skill`
+naming the evidence that would revise or overturn it. `media_downloader_build_watch_skill`
 refuses a `create` or `replace` without one, and always keeps it last so later
 sections cannot bury it. On `append`, an incoming assessment supersedes the old
 one, because a new source usually changes what is still missing.

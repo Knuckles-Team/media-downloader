@@ -206,7 +206,7 @@ None. The constitution check passed.
 
 ### Production caller chain
 
-- `CONN-MEDIA-DOWNLOADER-COMPETENCY-OPERATIONS-R001`: arbora `fleet.call` reaches a new `list_downloads` tool registered in `media_downloader/mcp_server.py`, which reads the job records of `MediaDownloader` (`media_downloader/media_downloader.py`).
+- `CONN-MEDIA-DOWNLOADER-COMPETENCY-OPERATIONS-R001`: arbora `fleet.call` reaches a new `media_downloader_list_downloads` tool registered in `media_downloader/mcp_server.py`, which reads the job records of `MediaDownloader` (`media_downloader/media_downloader.py`).
 
 ### Cross-repo seams
 
@@ -228,7 +228,7 @@ None. The constitution check passed.
 
 ### Production caller chain
 
-- `CONN-MEDIA-DOWNLOADER-COMPETENCY-OPERATIONS-R001`: arbora `fleet.call` reaches a new `list_downloads` tool registered in `media_downloader/mcp_server.py`, which reads the job records of `MediaDownloader` (`media_downloader/media_downloader.py`).
+- `CONN-MEDIA-DOWNLOADER-COMPETENCY-OPERATIONS-R001`: arbora `fleet.call` reaches a new `media_downloader_list_downloads` tool registered in `media_downloader/mcp_server.py`, which reads the job records of `MediaDownloader` (`media_downloader/media_downloader.py`).
 
 ### Cross-repo seams
 
@@ -250,7 +250,7 @@ None. The constitution check passed.
 
 ### Production caller chain
 
-- `CONN-MEDIA-DOWNLOADER-COMPETENCY-OPERATIONS-R001`: arbora `fleet.call` reaches a new `list_downloads` tool registered in `media_downloader/mcp_server.py`, which reads the job records of `MediaDownloader` (`media_downloader/media_downloader.py`).
+- `CONN-MEDIA-DOWNLOADER-COMPETENCY-OPERATIONS-R001`: arbora `fleet.call` reaches a new `media_downloader_list_downloads` tool registered in `media_downloader/mcp_server.py`, which reads the job records of `MediaDownloader` (`media_downloader/media_downloader.py`).
 
 ### Cross-repo seams
 
@@ -272,7 +272,7 @@ None. The constitution check passed.
 
 ## Production caller chain
 
-- `CONN-MEDIA-DOWNLOADER-COMPETENCY-OPERATIONS-R001`: arbora `fleet.call` reaches a new `list_downloads` tool registered in `media_downloader/mcp_server.py`, which reads the job records of `MediaDownloader` (`media_downloader/media_downloader.py`).
+- `CONN-MEDIA-DOWNLOADER-COMPETENCY-OPERATIONS-R001`: arbora `fleet.call` reaches a new `media_downloader_list_downloads` tool registered in `media_downloader/mcp_server.py`, which reads the job records of `MediaDownloader` (`media_downloader/media_downloader.py`).
 
 ## Cross-repo seams
 

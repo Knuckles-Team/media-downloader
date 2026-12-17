@@ -27,7 +27,7 @@ def test_server(
         "jsonrpc": "2.0",
         "method": "tools/call",
         "params": {
-            "name": "download_media",
+            "name": "media_downloader_download_media",
             "arguments": {
                 "video_url": video_url,
                 "download_directory": download_directory,

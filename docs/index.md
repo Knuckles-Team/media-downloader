@@ -20,7 +20,7 @@ the same capability three ways:
 - **`MediaDownloader`** — a Python class that downloads video or audio (MP3) from
   YouTube, Rumble, and every other site `yt-dlp` supports, with parallel batch
   downloads and progress callbacks.
-- **An MCP server** (`media-downloader-mcp`) — the `download_media` tool an agent
+- **An MCP server** (`media-downloader-mcp`) — the `media_downloader_download_media` tool an agent
   calls, plus `download_video` / `download_audio` prompts.
 - **A Pydantic-AI agent** (`media-downloader-agent`) — a conversational A2A server
   with an optional web UI that drives the MCP tool surface.

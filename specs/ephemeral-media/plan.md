@@ -42,7 +42,7 @@ No unknowns. Every row names its code and test; the caller chain of each row was
 
 ### Architecture
 
-The policy is one module plus one tool. The download tools gain an `ephemeral` argument. The new tool `release_media` deletes a confirmed job. Every deletion appends one JSON Lines audit record. The watch skills and the tool descriptions state the contract.
+The policy is one module plus one tool. The download tools gain an `ephemeral` argument. The new tool `media_downloader_release_media` deletes a confirmed job. Every deletion appends one JSON Lines audit record. The watch skills and the tool descriptions state the contract.
 
 ### Pre-untangled design
 
@@ -82,9 +82,9 @@ None. The constitution check passed.
 
 ## Production caller chain
 
-- `CONN-MEDIA-DOWNLOADER-EPHEMERAL-MEDIA-R001.1`: an MCP client reaches `download_media` (`media_downloader/mcp_server.py:61`) or `watch_media` (`media_downloader/mcp_server.py:109`), which build `MediaDownloader` (`media_downloader/media_downloader.py:956`); `_end_job` (`media_downloader/media_downloader.py:989`) registers the entry in `media_downloader/ephemeral_media.py` (planned).
-- `CONN-MEDIA-DOWNLOADER-EPHEMERAL-MEDIA-R001.2`: an MCP client reaches the planned `release_media` tool in `media_downloader/mcp_server.py`; the tool calls `EphemeralMedia.release` in `media_downloader/ephemeral_media.py` (planned); `contained_output_path` (`media_downloader/security.py:165`) bounds the deletion.
-- `CONN-MEDIA-DOWNLOADER-EPHEMERAL-MEDIA-R001.3`: `download_media` (`media_downloader/mcp_server.py:61`), `watch_media` (`media_downloader/mcp_server.py:109`) and the planned `release_media` call `EphemeralMedia.sweep` and `EphemeralMedia.register` in `media_downloader/ephemeral_media.py` (planned).
+- `CONN-MEDIA-DOWNLOADER-EPHEMERAL-MEDIA-R001.1`: an MCP client reaches `media_downloader_download_media` (`media_downloader/mcp_server.py:61`) or `media_downloader_watch_media` (`media_downloader/mcp_server.py:109`), which build `MediaDownloader` (`media_downloader/media_downloader.py:956`); `_end_job` (`media_downloader/media_downloader.py:989`) registers the entry in `media_downloader/ephemeral_media.py` (planned).
+- `CONN-MEDIA-DOWNLOADER-EPHEMERAL-MEDIA-R001.2`: an MCP client reaches the planned `media_downloader_release_media` tool in `media_downloader/mcp_server.py`; the tool calls `EphemeralMedia.release` in `media_downloader/ephemeral_media.py` (planned); `contained_output_path` (`media_downloader/security.py:165`) bounds the deletion.
+- `CONN-MEDIA-DOWNLOADER-EPHEMERAL-MEDIA-R001.3`: `media_downloader_download_media` (`media_downloader/mcp_server.py:61`), `media_downloader_watch_media` (`media_downloader/mcp_server.py:109`) and the planned `media_downloader_release_media` call `EphemeralMedia.sweep` and `EphemeralMedia.register` in `media_downloader/ephemeral_media.py` (planned).
 - `CONN-MEDIA-DOWNLOADER-EPHEMERAL-MEDIA-R001.4`: the packaged skills are served through the `connector` object (`media_downloader/__init__.py:98`); the tool descriptions reach the client through `register_server_surface` (`media_downloader/mcp_server.py:57`).
 
 ## Cross-repo seams

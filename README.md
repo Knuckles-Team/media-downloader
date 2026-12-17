@@ -61,31 +61,17 @@ This server use dynamic Action-Routed tools to optimize token overhead and maxim
 
 <!-- MCP-TOOLS-TABLE:START -->
 
-#### Condensed action-routed tools (`MCP_TOOL_MODE=condensed`)
+| MCP Tool | Description |
+|----------|-------------|
+| `media_downloader_build_watch_skill` | Write a video-built skill, or append another video's findings to one. |
+| `media_downloader_download_media` | Download video or audio from supported sites (YouTube, Rumble, etc.). |
+| `media_downloader_get_channel_videos` | Find a channel's video links and return them. |
+| `media_downloader_list_downloads` | List the downloads this server has run: job id, source URL, status, error, completedAt and output path. |
+| `media_downloader_list_watch_skills` | List video-built skills under a root and the videos each already has. |
+| `media_downloader_release_media` | Release one ephemeral media item: the completion signal. |
+| `media_downloader_watch_media` | Watch a video: download it with captions and extract key frames. |
 
-| MCP Tool | Toggle Env Var | Description |
-|----------|----------------|-------------|
-| `build_watch_skill` | — | Write a video-built skill, or append another video's findings to one. |
-| `download_media` | — | Download video or audio from supported sites (YouTube, Rumble, etc.). |
-| `list_downloads` | — | List the downloads this server has run: job id, source URL, status, error, completedAt and output path. |
-| `list_watch_skills` | — | List video-built skills under a root and the videos each already has. |
-| `watch_media` | — | Watch a video: download it with captions and extract key frames. |
-
-#### Verbose 1:1 API-mapped tools (`MCP_TOOL_MODE=verbose` or `both`)
-
-<details>
-<summary>7 per-operation tools — one per public API method (click to expand)</summary>
-
-| MCP Tool | Toggle Env Var | Description |
-|----------|----------------|-------------|
-| `media_downloader_download_all` | `MEDIA_DOWNLOADERTOOL` | Invoke the download_all operation. |
-| `media_downloader_download_video` | `MEDIA_DOWNLOADERTOOL` | Invoke the download_video operation. |
-| `media_downloader_get_channel_videos` | `MEDIA_DOWNLOADERTOOL` | Invoke the get_channel_videos operation. |
-| `media_downloader_watch` | `MEDIA_DOWNLOADERTOOL` | Download a video with its captions and extract scene-change key frames. |
-
-</details>
-
-_4 action-routed tool(s) · 7 verbose 1:1 tool(s). Each is enabled unless its `<DOMAIN>TOOL` toggle is set false; `MCP_TOOL_MODE` selects the surface (**`intent` default** — the six verb-tools, granular set loaded on demand · `condensed` action-routed · `verbose` 1:1 · `both`). Auto-generated — do not edit._
+_7 tools. Auto-generated — do not edit._
 <!-- MCP-TOOLS-TABLE:END -->
 
 Detailed tool schemas, parameter shapes, and validation constraints are preserved in [docs/usage.md](docs/usage.md).

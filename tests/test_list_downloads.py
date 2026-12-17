@@ -37,9 +37,13 @@ def _server():
 
 async def _list():
     async with Client(_server(), mode="legacy") as client:
-        tool = next(t for t in await client.list_tools() if t.name == "list_downloads")
+        tool = next(
+            t
+            for t in await client.list_tools()
+            if t.name == "media_downloader_list_downloads"
+        )
         assert tool.annotations.readOnlyHint is True
-        return (await client.call_tool("list_downloads", {})).data
+        return (await client.call_tool("media_downloader_list_downloads", {})).data
 
 
 def test_list_downloads_returns_the_documented_fields(tmp_path):

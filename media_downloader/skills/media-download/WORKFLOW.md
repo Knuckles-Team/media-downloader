@@ -27,7 +27,7 @@ Connect via the `mcp-client` skill against the **`media-downloader`** MCP server
 ## Tools & actions
 | Tool | Purpose |
 |------|---------|
-| `download_media` | Download a URL; returns `{status, file, kg_asset?}` |
+| `media_downloader_download_media` | Download a URL; returns `{status, file, kg_asset?}` |
 
 ### Key parameters
 - `video_url` — the media URL (required).

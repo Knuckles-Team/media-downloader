@@ -14,7 +14,7 @@ CONNECTOR: str = "media-downloader-mcp"
 
 SOURCES: tuple[Any, ...] = (
     source_meta(
-        tool="list_downloads",
+        tool="media_downloader_list_downloads",
         source_id="media-downloads",
         record_type="MediaArtifact",
         id_field="id",
@@ -31,7 +31,7 @@ SOURCES: tuple[Any, ...] = (
         text_field="source_url",
     ),
     source_meta(
-        tool="list_watch_skills",
+        tool="media_downloader_list_watch_skills",
         source_id="media-watch-skills",
         record_type="MediaArtifact",
         id_field="name",

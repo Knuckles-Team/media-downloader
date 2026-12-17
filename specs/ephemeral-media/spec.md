@@ -11,7 +11,7 @@ An agent harness downloads media only to produce a text artifact such as a trans
 Searched `specs/` with `git grep` for download, delete, cleanup, ephemeral, TTL, watch, retain, scratch, digest, hash, audit, purge, remove and expire. No existing row owns a download destination, a deletion, a TTL, or a watch cleanup contract:
 
 - `CONN-MEDIA-DOWNLOADER` (specs/connector) owns channel video listing only, rows `R001` and `R001.1`.
-- `CONN-MEDIA-DOWNLOADER-COMPETENCY-OPERATIONS` owns the `list_downloads` read only, row `R001`.
+- `CONN-MEDIA-DOWNLOADER-COMPETENCY-OPERATIONS` owns the `media_downloader_list_downloads` read only, row `R001`.
 - `CONN-MEDIA-DOWNLOADER-CONNECTOR-CONTENT` owns packaged content serving only, row `R001`.
 
 The `media-watch` and `media-downloader-video-watch` skills describe the watch procedure, but no spec row owns the media lifecycle around it. Today the bundle stays on disk and nothing deletes it. No spec owns this capability, so this spec owns it.

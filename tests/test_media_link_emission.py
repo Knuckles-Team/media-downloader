@@ -32,7 +32,7 @@ class _Session:
         self._downloads = downloads
 
     async def call_tool(self, name: str, arguments: Any) -> Any:
-        assert name == "list_downloads"
+        assert name == "media_downloader_list_downloads"
         return {"status": "success", "downloads": self._downloads}
 
     async def tool_is_read_only(self, name: str) -> bool:

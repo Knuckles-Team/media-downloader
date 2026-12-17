@@ -56,7 +56,7 @@ async def test_ephemeral_download_reports_the_digest_and_scratch_path(registry):
 
         instance.download_all.side_effect = fake_download_all
         mcp, _, _, _ = get_mcp_instance(command_args=[])
-        tool = await mcp.get_tool("download_media")
+        tool = await mcp.get_tool("media_downloader_download_media")
         result = await tool.fn(
             video_url=SOURCE,
             download_directory=".",
@@ -141,7 +141,7 @@ async def test_ephemeral_watch_manifest_reports_the_digest(registry):
 
         instance.watch.side_effect = fake_watch
         mcp, _, _, _ = get_mcp_instance(command_args=[])
-        tool = await mcp.get_tool("watch_media")
+        tool = await mcp.get_tool("media_downloader_watch_media")
         result = await tool.fn(
             video_url=SOURCE,
             download_directory=".",
@@ -220,7 +220,7 @@ def test_release_media_deletes_the_file_and_writes_the_audit_record(registry):
 async def test_release_media_tool_refuses_an_unknown_job(registry):
     """The served completion signal carries the same typed refusal."""
     mcp, _, _, _ = get_mcp_instance(command_args=[])
-    tool = await mcp.get_tool("release_media")
+    tool = await mcp.get_tool("media_downloader_release_media")
     refused = await tool.fn(job_id="no-such-job", ctx=None)
     assert refused["status"] == "error"
     assert refused["code"] == "NOT_FOUND"
@@ -312,9 +312,13 @@ async def test_skills_and_tool_descriptions_state_the_ephemeral_contract():
     for name in ("media-watch", "media-downloader-video-watch"):
         text = (skills / name / "SKILL.md").read_text(encoding="utf-8")
         assert "delete-after-analysis" in text, name
-        assert "release_media" in text, name
+        assert "media_downloader_release_media" in text, name
 
     mcp, _, _, _ = get_mcp_instance(command_args=[])
-    for name in ("download_media", "watch_media", "build_watch_skill"):
+    for name in (
+        "media_downloader_download_media",
+        "media_downloader_watch_media",
+        "media_downloader_build_watch_skill",
+    ):
         tool = await mcp.get_tool(name)
         assert "delete-after-analysis" in (tool.description or ""), name

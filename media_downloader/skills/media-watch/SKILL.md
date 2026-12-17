@@ -42,36 +42,36 @@ still returns captions and reports `frames.status: "unavailable"`.
 
 ## Steps
 
-1. List what exists with `list_watch_skills` and verify whether a skill already covers the video.
-2. Fetch the bundle with `watch_media` using `video_url`, `max_frames` and `scene_threshold`, and verify `manifest.json` lists a transcript and frames.
+1. List what exists with `media_downloader_list_watch_skills` and verify whether a skill already covers the video.
+2. Fetch the bundle with `media_downloader_watch_media` using `video_url`, `max_frames` and `scene_threshold`, and verify `manifest.json` lists a transcript and frames.
 3. Read `transcript.txt` and the frames under `frames/`, and verify each frame filename carries its timestamp before describing it.
 4. Write down what the video teaches, the steps and the warnings from `manifest.json`, and verify each claim traces to a caption line or a frame.
-5. Create or extend the skill with `build_watch_skill`, choosing append or replace deliberately, and verify the result in a new `list_watch_skills` call.
+5. Create or extend the skill with `media_downloader_build_watch_skill`, choosing append or replace deliberately, and verify the result in a new `media_downloader_list_watch_skills` call.
 
 ## Failure recovery
 
 | Failure | Cause | Recovery |
 |---|---|---|
-| The manifest reports `frames.status: "unavailable"` | `ffmpeg` or `ffprobe` is missing from `PATH` | Install both on the server host and call `watch_media` again |
+| The manifest reports `frames.status: "unavailable"` | `ffmpeg` or `ffprobe` is missing from `PATH` | Install both on the server host and call `media_downloader_watch_media` again |
 | The transcript is empty | The video has no captions in the requested languages | Set `subtitle_languages` to the available codes or use `transcribe_audio` |
-| Most frames are blurred | The `sharpness` score is low or `scene_threshold` is too high | Lower `scene_threshold` and call `watch_media` again to find more frames |
+| Most frames are blurred | The `sharpness` score is low or `scene_threshold` is too high | Lower `scene_threshold` and call `media_downloader_watch_media` again to find more frames |
 
 ## Tools & actions
 | Tool | Purpose |
 |------|---------|
-| `watch_media` | Download a URL with captions + key frames; returns the bundle manifest |
-| `release_media` | Completion signal: delete one ephemeral item once its text artifact is held |
-| `list_watch_skills` | What video-built skills exist and which videos each already has |
-| `build_watch_skill` | Write a new skill from a bundle, or extend an existing one |
+| `media_downloader_watch_media` | Download a URL with captions + key frames; returns the bundle manifest |
+| `media_downloader_release_media` | Completion signal: delete one ephemeral item once its text artifact is held |
+| `media_downloader_list_watch_skills` | What video-built skills exist and which videos each already has |
+| `media_downloader_build_watch_skill` | Write a new skill from a bundle, or extend an existing one |
 | `transcribe_audio` | (audio-transcriber package) fallback when captions are missing |
 
 ### The ephemeral contract (delete-after-analysis)
 
 Media watched for analysis is ephemeral: it must not survive the analysis. Call
-`watch_media` with `ephemeral=true` to download the bundle under the scratch
+`media_downloader_watch_media` with `ephemeral=true` to download the bundle under the scratch
 root with ingestion off — the manifest then carries the bundle's `job_id` and
 `digest`. Once you have written the skill (the text artifact) from the bundle,
-call `release_media` with that `job_id`: the bundle is deleted and one audit
+call `media_downloader_release_media` with that `job_id`: the bundle is deleted and one audit
 record names the job, the public source origin, the digest, the size, both
 timestamps and the trigger. Media you never confirmed is deleted when its TTL
 passes, and an overflow releases the oldest entry first — every deletion is
@@ -129,18 +129,18 @@ build anything.
 ## Building and extending a skill
 
 Turning the analysis into a saved skill is a two-step job, and the split matters:
-**you write the body, `build_watch_skill` owns the mechanics** — frontmatter, the
+**you write the body, `media_downloader_build_watch_skill` owns the mechanics** — frontmatter, the
 provenance every claim stays traceable to, the sources table, the version bump,
 and the derived `WORKFLOW.md`.
 
-Before writing, call `list_watch_skills` on the skills root. It says whether this
+Before writing, call `media_downloader_list_watch_skills` on the skills root. It says whether this
 video extends a skill that already exists and whether that skill already covers
 it.
 
 ### Every skill must say what would change it
 
 The body must contain a closing **`## What would change this skill`** section
-naming the evidence that would revise or overturn it. `build_watch_skill`
+naming the evidence that would revise or overturn it. `media_downloader_build_watch_skill`
 refuses a `create` or `replace` without one, and always keeps it last so later
 sections cannot bury it. On `append`, an incoming assessment supersedes the old
 one, because a new source usually changes what is still missing.

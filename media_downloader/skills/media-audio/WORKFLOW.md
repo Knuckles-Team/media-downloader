@@ -22,7 +22,7 @@ Requires `ffmpeg` on the server for MP3 extraction. `GRAPH_SERVICE_ENDPOINTS`
 ## Tools & actions
 | Tool | Purpose |
 |------|---------|
-| `download_media` | Set `audio_only=true` to extract MP3; returns `{status, file, kg_asset?}` |
+| `media_downloader_download_media` | Set `audio_only=true` to extract MP3; returns `{status, file, kg_asset?}` |
 
 ### Key parameters
 - `video_url` — the media URL (required).

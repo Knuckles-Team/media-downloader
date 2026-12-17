@@ -36,7 +36,7 @@ Connect via the `mcp-client` skill against the **`media-downloader`** MCP server
 ## Steps
 
 1. Check that the audio-only case is not intended, and verify that `media-audio` is used instead when the user wants MP3.
-2. Call `download_media` with `video_url` and a `download_directory`, and verify the response status reports success.
+2. Call `media_downloader_download_media` with `video_url` and a `download_directory`, and verify the response status reports success.
 3. Read the `file` field of the response, and verify the path lies inside the chosen `download_directory`.
 4. Inspect `kg_asset` in the response, and verify it holds `asset_id`, `digest`, `size_bytes` and `media_type` when an engine is reachable.
 
@@ -44,14 +44,14 @@ Connect via the `mcp-client` skill against the **`media-downloader`** MCP server
 
 | Failure | Cause | Recovery |
 |---|---|---|
-| `kg_asset` is missing | No engine is reachable through `GRAPH_SERVICE_ENDPOINTS` | Set `GRAPH_SERVICE_ENDPOINTS` to a reachable endpoint and call `download_media` again, or keep the file-only result |
+| `kg_asset` is missing | No engine is reachable through `GRAPH_SERVICE_ENDPOINTS` | Set `GRAPH_SERVICE_ENDPOINTS` to a reachable endpoint and call `media_downloader_download_media` again, or keep the file-only result |
 | Download fails for a URL | The site is unsupported, private or blocked by the security policy | Use a public URL from a site supported by yt-dlp |
 | The file is not where expected | `download_directory` defaulted to the working directory | Pass an explicit `download_directory` path |
 
 ## Tools & actions
 | Tool | Purpose |
 |------|---------|
-| `download_media` | Download a URL; returns `{status, file, kg_asset?}` |
+| `media_downloader_download_media` | Download a URL; returns `{status, file, kg_asset?}` |
 
 ### Key parameters
 - `video_url` — the media URL (required).
