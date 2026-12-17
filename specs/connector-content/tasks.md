@@ -11,3 +11,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [ ] T005 [US1] CONN-MEDIA-DOWNLOADER-CONNECTOR-CONTENT-R005 Video analyst agent.
 - [ ] T006 [US1] CONN-MEDIA-DOWNLOADER-CONNECTOR-CONTENT-R006 The connector declares what it provides to the core.
 - [ ] T007 [US1] CONN-MEDIA-DOWNLOADER-CONNECTOR-CONTENT-R007 One generation of media tools: serve only the `media_downloader_` tools and bind the test.
+- [ ] T008 [US1] CONN-MEDIA-DOWNLOADER-CONNECTOR-CONTENT-R011 Every hand-written tool states its effect: read, write or destructive.
