@@ -8,6 +8,7 @@ Governing spec: [spec.md](spec.md).
 | T-002 | `CONN-MEDIA-DOWNLOADER-CONNECTOR-CONTENT-R003` | `tests/test_agent_rows.py` | The prompt `media-downloader-media-archivist` has exactly one row and the row names only tools the prompt holds. |
 | T-003 | `CONN-MEDIA-DOWNLOADER-CONNECTOR-CONTENT-R004` | `tests/test_agent_rows.py` | The prompt `media-downloader-operator` has exactly one row and the row names only tools the prompt holds. |
 | T-004 | `CONN-MEDIA-DOWNLOADER-CONNECTOR-CONTENT-R005` | `tests/test_agent_rows.py` | The prompt `media-downloader-video-analyst` has exactly one row and the row names only tools the prompt holds. |
+| T-005 | `CONN-MEDIA-DOWNLOADER-CONNECTOR-CONTENT-R006` | `tests/test_connector_declaration.py::test_the_declaration_names_only_what_the_connector_serves` | Test: every named tool and parameter is served. |
 
 ## Negative and boundary cases
 
@@ -26,3 +27,4 @@ Run `uv run pytest tests` and `pre-commit run --all-files` from the repository r
 | Row | Invalid input | Missing dependency | Concurrency or race | Partial failure | Retry and idempotency | Timeout or limit | Authz boundary | Upgrade, migration, rollback |
 |---|---|---|---|---|---|---|---|---|
 | `CONN-MEDIA-DOWNLOADER-CONNECTOR-CONTENT-R002` | `CONN-MEDIA-DOWNLOADER-CONNECTOR-CONTENT-R002` (a malformed aggregator re-export refuses at the reader, naming the module and the line). | `CONN-MEDIA-DOWNLOADER-CONNECTOR-CONTENT-R002` (the reader follows the aggregator's in-package imports; without the reachable modules it reads nothing rather than a partial surface). | n/a: the audit reads the package offline and holds no shared state. | n/a: the audit reads every reachable module in one run and reports all gaps at once. | n/a: the read is deterministic over the package content. | n/a: the read sets no limit and walks the package only. | n/a: the audit reads the package and holds no credentials. | n/a: the re-export is a module shape inside the package; a rollback restores the single-module declaration file. |
+| `CONN-MEDIA-DOWNLOADER-CONNECTOR-CONTENT-R003` | n/a: the declaration is authored code | n/a: it needs only the SDK | n/a: read once at start | n/a: built whole | n/a: deterministic | n/a: bounded | n/a: it gates certification only | n/a: older SDKs never import the module |
