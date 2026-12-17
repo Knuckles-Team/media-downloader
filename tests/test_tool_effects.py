@@ -1,4 +1,4 @@
-"""Every hand-written tool states its effect (CONN-MEDIA-DOWNLOADER-CONNECTOR-CONTENT-R006)."""
+"""Every hand-written tool states its effect (CONN-MEDIA-DOWNLOADER-CONNECTOR-CONTENT-R011)."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ import sys
 import pytest
 from scion_sdk.mcp.declared_effects import declared_effects
 
-pytestmark = pytest.mark.spec("CONN-MEDIA-DOWNLOADER-CONNECTOR-CONTENT-R006")
+pytestmark = pytest.mark.spec("CONN-MEDIA-DOWNLOADER-CONNECTOR-CONTENT-R011")
 
 PACKAGE = "media_downloader"
 
