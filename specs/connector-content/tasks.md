@@ -9,3 +9,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [ ] T003 [US1] CONN-MEDIA-DOWNLOADER-CONNECTOR-CONTENT-R003 Media archivist agent.
 - [ ] T004 [US1] CONN-MEDIA-DOWNLOADER-CONNECTOR-CONTENT-R004 Media downloader operator agent.
 - [ ] T005 [US1] CONN-MEDIA-DOWNLOADER-CONNECTOR-CONTENT-R005 Video analyst agent.
+- [ ] T006 [US1] CONN-MEDIA-DOWNLOADER-CONNECTOR-CONTENT-R006 Every hand-written tool states its effect: read, write or destructive.
