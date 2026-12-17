@@ -20,6 +20,27 @@ skill whose certification or tool-schema fingerprint does not match the
 installed package. Use the compact/intent-oriented tool surface for delegated
 agents; expose verbose per-operation tools only for compatibility or debugging.
 
+## Download limits and boundaries
+
+Every download passes through `media_downloader/security.py`. The limits are
+fixed in code except where a setting is named.
+
+- **URLs.** Only `http` and `https` URLs are accepted, at most 8,192 characters,
+  and a URL may not carry credentials (`user:password@host`).
+- **Public hosts only.** The host is resolved before any request and every
+  resolved address must be publicly routable. A host that resolves to a private
+  or loopback address is refused unless its exact name is listed in
+  `MEDIA_DOWNLOADER_ALLOW_PRIVATE_HOSTS` (comma-separated; wildcards, ports,
+  paths and `@` are rejected).
+- **Redirects.** Metadata fetches follow at most 5 redirects, and each target is
+  validated again. A metadata response larger than 2 MiB is rejected.
+- **Output root.** Files are written beneath `MEDIA_DOWNLOADER_OUTPUT_ROOT`, then
+  `WORKSPACE_PATH`, then `~/Downloads`. The root may not be a symbolic link. A
+  requested directory outside the root, or one that escapes it through a
+  symbolic link, is rejected, as is any produced file path outside the root.
+- **Workers.** `MEDIA_DOWNLOADER_MAX_WORKERS` sets parallel downloads and is
+  clamped to 1-4 (default 4).
+
 ## Runtime values and secrets
 
 - Supply service endpoints, tenant identifiers, credentials, and model keys
