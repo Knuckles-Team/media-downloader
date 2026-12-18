@@ -276,7 +276,6 @@ None. The constitution check passed.
 ## Production caller chain
 
 - `CONN-MEDIA-DOWNLOADER-CONNECTOR-CONTENT-R001`: `media-downloader` in `pyproject.toml` runs `media_downloader.media_downloader:media_downloader`, which builds the server from the `scion_sdk.connector` entry point `media_downloader:connector` (`media_downloader/__init__.py:98`); the SDK `Connector` then lists the packaged skills, ontology and prompts.
-- `CONN-MEDIA-DOWNLOADER-CONNECTOR-CONTENT-R003`: MCP `prompts/list` -> `media_downloader/prompts/media-downloader-media-archivist.json` served by the SDK from the package.
 - `CONN-MEDIA-DOWNLOADER-CONNECTOR-CONTENT-R004`: MCP `prompts/list` -> `media_downloader/prompts/media-downloader-operator.json` served by the SDK from the package.
 - `CONN-MEDIA-DOWNLOADER-CONNECTOR-CONTENT-R005`: MCP `prompts/list` -> `media_downloader/prompts/media-downloader-video-analyst.json` served by the SDK from the package.
 
