@@ -70,6 +70,23 @@ where = [ ".",]
 [tool.vulture]
 ignore_names = ["request", "config"]
 
+[tool.pipelines]
+# Tool names the connector no longer serves; each points to its successor or says why it was removed:
+#   build_watch_skill -> media_downloader_build_watch_skill
+#   download_media -> media_downloader_download_media
+#   list_watch_skills -> media_downloader_list_watch_skills
+#   media_downloader_download_all -> removed: derived from a client method, did the same job as media_downloader_download_media and media_downloader_watch_media without their checks
+#   media_downloader_download_video -> removed: derived from a client method, did the same job as media_downloader_download_media and media_downloader_watch_media without their checks
+#   watch_media -> media_downloader_watch_media
+retired-tools = [
+  "build_watch_skill",
+  "download_media",
+  "list_watch_skills",
+  "media_downloader_download_all",
+  "media_downloader_download_video",
+  "watch_media",
+]
+
 [tool.pipelines.ontology]
 ttl = "media"
 

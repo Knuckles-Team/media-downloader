@@ -61,3 +61,46 @@ def test_no_prompt_or_contract_names_a_removed_tool() -> None:
 
 def test_every_served_tool_declares_its_effect() -> None:
     assert sorted(_served() - set(EFFECTS)) == []
+
+
+#: Every tool the previous release served, as listed by its `tools/list`.
+PREVIOUS_RELEASE = frozenset(
+    (
+        "build_watch_skill",
+        "download_media",
+        "list_watch_skills",
+        "media_downloader_download_all",
+        "media_downloader_download_video",
+        "media_downloader_get_channel_videos",
+        "media_downloader_watch",
+        "watch_media",
+    )
+)
+
+#: Each retired tool and the served tools that replace it (empty: removed with no successor).
+RETIRED = {
+    "build_watch_skill": ("media_downloader_build_watch_skill",),
+    "download_media": ("media_downloader_download_media",),
+    "list_watch_skills": ("media_downloader_list_watch_skills",),
+    "media_downloader_download_all": (),
+    "media_downloader_download_video": (),
+    "watch_media": ("media_downloader_watch_media",),
+}
+
+
+def test_retired_tool_names_point_to_their_successors() -> None:
+    """No tool of the previous release is lost without a declared retirement and a served successor."""
+    from scion_sdk.connector_builder.check_tool_parity import (
+        declared_retired_tools,
+        lost_tools,
+    )
+
+    served = _served()
+    repo = Path(__file__).resolve().parents[1]
+    retired = declared_retired_tools(repo)
+    assert retired == set(RETIRED)
+    assert lost_tools(set(PREVIOUS_RELEASE), served, retired) == []
+    assert lost_tools(set(PREVIOUS_RELEASE), served, set()) == sorted(RETIRED)
+    assert not retired & served
+    successors = {name for names in RETIRED.values() for name in names}
+    assert sorted(successors - served) == []
