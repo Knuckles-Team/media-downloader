@@ -77,6 +77,7 @@ ignore_names = ["request", "config"]
 #   list_watch_skills -> media_downloader_list_watch_skills
 #   media_downloader_download_all -> removed: derived from a client method, did the same job as media_downloader_download_media and media_downloader_watch_media without their checks
 #   media_downloader_download_video -> removed: derived from a client method, did the same job as media_downloader_download_media and media_downloader_watch_media without their checks
+#   media_downloader_watch -> removed: derived from a client method, did the same job as media_downloader_watch_media without its ephemeral mode and checks
 #   watch_media -> media_downloader_watch_media
 retired-tools = [
   "build_watch_skill",
@@ -84,6 +85,7 @@ retired-tools = [
   "list_watch_skills",
   "media_downloader_download_all",
   "media_downloader_download_video",
+  "media_downloader_watch",
   "watch_media",
 ]
 

@@ -84,6 +84,7 @@ RETIRED = {
     "list_watch_skills": ("media_downloader_list_watch_skills",),
     "media_downloader_download_all": (),
     "media_downloader_download_video": (),
+    "media_downloader_watch": (),
     "watch_media": ("media_downloader_watch_media",),
 }
 
@@ -100,7 +101,10 @@ def test_retired_tool_names_point_to_their_successors() -> None:
     retired = declared_retired_tools(repo)
     assert retired == set(RETIRED)
     assert lost_tools(set(PREVIOUS_RELEASE), served, retired) == []
-    assert lost_tools(set(PREVIOUS_RELEASE), served, set()) == sorted(RETIRED)
+    # Strict: the SDK's name-plus-suffix rule treats `media_downloader_watch` as covered by
+    # `media_downloader_watch_media`, so each unserved name is asserted retired explicitly.
+    assert sorted(PREVIOUS_RELEASE - served) == sorted(RETIRED)
+    assert "media_downloader_watch" in retired
     assert not retired & served
     successors = {name for names in RETIRED.values() for name in names}
     assert sorted(successors - served) == []
